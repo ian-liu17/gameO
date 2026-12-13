@@ -1,0 +1,51 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gameO Join Wireframe</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #121212; color: #eee; font: 1rem/1.5 system-ui, sans-serif; }
+    header, main { width: min(66rem, calc(100% - 2rem)); margin-inline: auto; }
+    header, .nav { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+    header { justify-content: space-between; padding-block: 1rem; }
+    .box { display: grid; place-items: center; border: 1px dashed #aaa; background: #202020; padding: .75rem; text-align: center; }
+    section { padding: clamp(1rem, 4vw, 2rem); border: 1px solid #666; margin-bottom: 1rem; }
+    h1, h2 { margin: 0 0 .75rem; line-height: 1.15; }
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="box">gameO logo + gaming symbol</div>
+    <div class="nav" aria-label="Page placeholders">
+      <span class="box">Home</span>
+      <span class="box">Projects</span>
+      <span class="box" aria-current="page">Join</span>
+    </div>
+  </header>
+  <main>
+    <h1>Join gameO</h1>
+    <section aria-labelledby="membership">
+      <h2 id="membership">How to join</h2>
+      <div class="box">[Membership instructions]</div>
+    </section>
+    <div class="cards">
+      <section aria-labelledby="activities">
+        <h2 id="activities">Club activities and expectations</h2>
+        <div class="box">[Activities and participation guidelines]</div>
+      </section>
+      <section aria-labelledby="parents">
+        <h2 id="parents">Information for parents</h2>
+        <div class="box">[Parent and guardian information]</div>
+      </section>
+    </div>
+    <section aria-labelledby="contact">
+      <h2 id="contact">Contact gameO</h2>
+      <div class="box">[Adult-approved contact method]</div>
+    </section>
+  </main>
+</body>
+</html>

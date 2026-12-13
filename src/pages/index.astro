@@ -1,19 +1,78 @@
 ---
+import Layout from '../layouts/Layout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>gameO</title>
-	</head>
-	<body>
-		<main>
-			<h1>gameO</h1>
-			<p>gameO is a student-led club where students explore video games, learn to code, and create and share their own games.</p>
-		</main>
-	</body>
-</html>
+<Layout>
+	<section class="hero" aria-labelledby="intro">
+		<div>
+			<h1 id="intro">gameO</h1>
+			<p>gameO is a student-led club where we play video games, learn to code, and make and share our own games.</p>
+			<a class="box cta" href="/join/">Join gameO</a>
+		</div>
+		<div class="box hero-art">[Hero image]</div>
+	</section>
+</Layout>
+
+<style>
+	.hero {
+		box-sizing: border-box;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: center;
+		gap: 1rem;
+		width: min(66rem, calc(100% - 1rem));
+		margin: 1rem auto;
+		padding: clamp(1rem, 4vw, 2rem);
+		border: 1px solid #666;
+		background: #121212;
+		color: #eee;
+		font: 1rem/1.5 system-ui, sans-serif;
+	}
+
+	h1 {
+		margin: 0 0 0.75rem;
+		font-size: clamp(2rem, 5vw, 3.5rem);
+		line-height: 1.15;
+	}
+
+	.box {
+		box-sizing: border-box;
+		display: grid;
+		place-items: center;
+		border: 1px dashed #aaa;
+		background: #202020;
+		padding: 0.75rem;
+		text-align: center;
+	}
+
+	.hero-art {
+		min-height: 15rem;
+	}
+
+	.cta {
+		display: inline-grid;
+		margin-top: 0.5rem;
+		padding-inline: 1.5rem;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.cta:hover {
+		background: #333;
+	}
+
+	.cta:focus-visible {
+		outline: 2px solid #eee;
+		outline-offset: 3px;
+	}
+
+	@media (max-width: 40rem) {
+		.hero {
+			grid-template-columns: 1fr;
+		}
+
+		.hero-art {
+			min-height: 10rem;
+		}
+	}
+</style>

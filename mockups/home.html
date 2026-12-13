@@ -1,0 +1,65 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gameO Home Wireframe</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #121212; color: #eee; font: 1rem/1.5 system-ui, sans-serif; }
+    header, main { width: min(66rem, calc(100% - 2rem)); margin-inline: auto; }
+    header, .nav { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+    header { justify-content: space-between; padding-block: 1rem; }
+    .box { display: grid; place-items: center; border: 1px dashed #aaa; background: #202020; padding: .75rem; text-align: center; }
+    section { padding: clamp(1rem, 4vw, 2rem); border: 1px solid #666; margin-bottom: 1rem; }
+    .hero, .cards { display: grid; gap: 1rem; }
+    .hero { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+    .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+    .hero-art { min-height: 15rem; }
+    .cards .box { min-height: 6rem; }
+    h1, h2 { margin: 0 0 .75rem; line-height: 1.15; }
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+    .cta { display: inline-grid; margin-top: .5rem; padding-inline: 1.5rem; }
+    @media (max-width: 40rem) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-art { min-height: 10rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="box">gameO logo + gaming symbol</div>
+    <div class="nav" aria-label="Page placeholders">
+      <span class="box">Home</span>
+      <span class="box">Projects</span>
+      <span class="box">Join</span>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="intro">
+      <div>
+        <h1 id="intro">Play. Create. Code. Repeat.</h1>
+        <p>[Short introduction to gameO]</p>
+        <span class="box cta">Join gameO</span>
+      </div>
+      <div class="box hero-art">[Hero image]</div>
+    </section>
+    <section aria-labelledby="activities">
+      <h2 id="activities">What gameO does</h2>
+      <div class="cards">
+        <div class="box">[Explore video games]</div>
+        <div class="box">[Learn to code]</div>
+        <div class="box">[Create and share games]</div>
+      </div>
+    </section>
+    <section aria-labelledby="benefits">
+      <h2 id="benefits">Benefits of joining</h2>
+      <div class="cards">
+        <div class="box">[Build coding skills]</div>
+        <div class="box">[Make your own games]</div>
+        <div class="box">[Learn with other students]</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

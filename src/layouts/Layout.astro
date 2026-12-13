@@ -1,0 +1,58 @@
+---
+interface Props {
+	title?: string;
+}
+
+const { title } = Astro.props;
+const pages = [
+	{ label: 'Home', href: '/' },
+	{ label: 'Projects', href: '/projects/' },
+	{ label: 'Join', href: '/join/' },
+];
+const currentPath = Astro.url.pathname.replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title ? `${title} | gameO` : 'gameO'}</title>
+	</head>
+	<body>
+		<header>
+			<nav aria-label="Main navigation">
+				{pages.map(({ label, href }) => (
+					<a href={href} aria-current={currentPath === href.slice(0, -1) ? 'page' : undefined}>
+						{label}
+					</a>
+				))}
+			</nav>
+		</header>
+		<main>
+			<slot />
+		</main>
+		<footer>gameO</footer>
+	</body>
+</html>
+
+<style>
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+	}
+
+	a[aria-current="page"] {
+		font-weight: bold;
+	}
+
+	footer {
+		border-top: 1px solid #ccc;
+		margin-top: 2rem;
+		padding-top: 1rem;
+	}
+</style>
