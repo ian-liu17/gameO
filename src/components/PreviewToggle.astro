@@ -1,0 +1,38 @@
+<button type="button" hidden data-preview-toggle>Play previews</button>
+
+<script>
+	const button = document.querySelector<HTMLButtonElement>('[data-preview-toggle]');
+	if (button) {
+		const previews = Array.from(document.querySelectorAll<HTMLImageElement>('img[data-loop]'),
+			image => ({ image, still: image.src, loop: image.dataset.loop! }));
+		const preference = matchMedia('(prefers-reduced-motion: reduce)');
+		let playing = false;
+
+		function setPlaying(enabled: boolean) {
+			playing = enabled;
+			for (const { image, still, loop } of previews) {
+				image.src = playing ? loop : still;
+			}
+			button!.textContent = playing ? 'Stop previews' : 'Play previews';
+		}
+
+		button.hidden = false;
+		button.addEventListener('click', () => setPlaying(!playing));
+		preference.addEventListener('change', () => setPlaying(!preference.matches));
+		setPlaying(!preference.matches);
+	}
+</script>
+
+<style>
+	button {
+		margin-top: 0.75rem;
+		padding: 0.4rem 0.85rem;
+		border: 1px solid #aaa;
+		border-radius: 2rem;
+		background: #202020;
+		color: #eee;
+		font: inherit;
+		cursor: pointer;
+	}
+	button:hover { background: #383838; }
+</style>

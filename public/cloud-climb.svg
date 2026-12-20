@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <rect width="320" height="180" fill="#3673ad"/>
+  <path fill="#accfe8" d="M0 50h15V36h32v14h22v12H0zm135-23h25V15h28v12h21v10h-74z"/>
+  <path fill="#215679" d="M0 152l54-48 46 44 70-71 65 66 85-54v91H0z"/>
+  <g id="island">
+    <path fill="#774850" d="M0 142h70v14H60v10H14v-10H0z"/>
+    <path fill="#7ce484" d="M0 136h70v10H0z"/>
+  </g>
+  <use href="#island" x="88" y="-24"/>
+  <use href="#island" x="174" y="-48"/>
+  <use href="#island" x="260" y="-72"/>
+  <path id="star" fill="#ffe478" d="M57 99l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z"/>
+  <use href="#star" x="66" y="-24"/>
+  <use href="#star" x="151" y="-48"/>
+  <path stroke="white" stroke-width="3" d="M282 64V21"/>
+  <path fill="#ff6161" d="M284 21l29 9-29 9z"/>
+  <path fill="white" d="M14 118h18v18H14z"/>
+  <path d="M25 122h4v5h-4z"/>
+</svg>

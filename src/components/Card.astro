@@ -1,0 +1,56 @@
+---
+import Photo from './Photo.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	image: string;
+	loop?: string;
+	alt: string;
+}
+
+const { title, description, image, alt, loop } = Astro.props;
+---
+
+<article>
+	<h3>{title}</h3>
+	<Photo src={image} data-loop={loop} alt={alt} />
+	<p>{description}</p>
+</article>
+
+<style>
+	article {
+		display: grid;
+		align-content: start;
+		gap: 0.75rem;
+		padding: 1rem;
+		border: 1px solid #666;
+		background: #121212;
+		color: #eee;
+		overflow-wrap: anywhere;
+	}
+
+	h3 {
+		margin: 0;
+		line-height: 1.15;
+	}
+
+	article > :global(img), p {
+		border: 1px dashed #aaa;
+		background: #202020;
+	}
+
+	article > :global(img) {
+		box-sizing: border-box;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+	}
+
+	p {
+		margin: 0;
+		padding: 0.75rem;
+		text-align: center;
+	}
+</style>

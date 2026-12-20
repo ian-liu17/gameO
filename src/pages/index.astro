@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Photo from '../components/Photo.astro';
+import PreviewToggle from '../components/PreviewToggle.astro';
 ---
 
 <Layout>
@@ -9,7 +11,13 @@ import Layout from '../layouts/Layout.astro';
 			<p>gameO is a student-led club where we play video games, learn to code, and make and share our own games.</p>
 			<a class="box cta" href="/join/">Join gameO</a>
 		</div>
-		<div class="box hero-art">[Hero image]</div>
+		<div style="min-width: 0">
+			<a class="hero-art" href="/projects/" aria-label="Explore Snake Arena and Cat Sprint">
+				<Photo src="/photos/snake.webp" data-loop="/photos/snake-loop.webp" alt="Colorful snakes weave between glowing pearls in Snake Arena." width="1000" height="640" />
+				<Photo src="/photos/cat.webp" data-loop="/photos/cat-loop.webp" alt="Cat Sprint features an orange cat dodging a cactus and a flying bird." width="900" height="400" />
+			</a>
+			<PreviewToggle />
+		</div>
 	</section>
 </Layout>
 
@@ -46,7 +54,26 @@ import Layout from '../layouts/Layout.astro';
 	}
 
 	.hero-art {
-		min-height: 15rem;
+		display: grid;
+		gap: 0.5rem;
+		min-width: 0;
+	}
+
+	.hero-art :global(img) {
+		width: 100%;
+		height: auto;
+		border-radius: 0.5rem;
+	}
+
+	.hero-art :global(img:first-child) {
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+	}
+
+	.hero-art :global(img:last-child) {
+		aspect-ratio: 4 / 1;
+		object-fit: cover;
+		object-position: bottom;
 	}
 
 	.cta {
@@ -71,8 +98,5 @@ import Layout from '../layouts/Layout.astro';
 			grid-template-columns: 1fr;
 		}
 
-		.hero-art {
-			min-height: 10rem;
-		}
 	}
 </style>

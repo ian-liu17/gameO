@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <rect width="320" height="180" fill="#191737"/>
+  <pattern id="stars" width="79" height="57" patternUnits="userSpaceOnUse">
+    <path fill="#bbcaff" d="M12 12h2v2h-2zM52 42h1v1h-1zM70 20h2v2h-2z"/>
+  </pattern>
+  <rect width="320" height="180" fill="url(#stars)"/>
+  <g id="rock">
+    <path fill="#776f9b" d="M0 15L14 0h22l13 20-8 22-25 5L0 33z"/>
+    <path fill="#49446f" d="M0 30l18 7 19-7 12-10-8 22-25 5L0 33z"/>
+    <circle cx="17" cy="17" r="7" fill="#49446f"/>
+  </g>
+  <use href="#rock" x="93" y="8"/>
+  <use href="#rock" x="161" y="127"/>
+  <use href="#rock" x="276" y="88"/>
+  <use href="#rock" x="34" y="151"/>
+  <g fill="none" stroke="#ffda64" stroke-width="5">
+    <ellipse cx="142" cy="90" rx="12" ry="28"/>
+    <ellipse cx="234" cy="56" rx="12" ry="28"/>
+  </g>
+  <path fill="#ff9259" d="M12 101l42-7v14z"/>
+  <path fill="#e5eeff" d="M40 78l52 23-52 23 13-23z"/>
+  <path fill="#4acadb" d="M57 95l19 6-19 6z"/>
+</svg>

@@ -1,7 +1,79 @@
 ---
+import Card from '../components/Card.astro';
+import PreviewToggle from '../components/PreviewToggle.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Projects">
-	<h1>Projects</h1>
+	<div class="projects">
+		<h1>Projects</h1>
+		<section aria-labelledby="member-projects">
+			<h2 id="member-projects">Projects by club members</h2>
+			<div class="cards">
+				<Card
+					title="Snake Arena"
+					description="Collect glowing pearls to grow your snake, take on rivals, and explore the arena."
+					image="/photos/snake.webp"
+					loop="/photos/snake-loop.webp"
+					alt="Colorful snakes winding between glowing pearls on a black arena floor."
+				/>
+				<Card
+					title="Cat Sprint"
+					description="Jump over cactuses and duck under birds to beat your best distance."
+					image="/photos/cat.webp"
+					loop="/photos/cat-loop.webp"
+					alt="An orange cat dodges a cactus and a flying bird."
+				/>
+				<Card
+					title="Build Night"
+					description="We team up to make a new game every month."
+					image="/photos/build-night.webp"
+					alt="Two students designing a pixel-art platform game together on a computer."
+				/>
+				<Card
+					title="Coastal Circuit"
+					description="We shape the bends in a seaside racetrack, then test how fast we can take each turn."
+					image="/photos/coastal-circuit.webp"
+					alt="Two students editing a 3D coastal racetrack with a red sports car on screen."
+				/>
+				<Card
+					title="Maze Makers"
+					description="We sketch mazes on graph paper, then hide keys and build puzzles for each other to solve."
+					image="/photos/maze-makers.webp"
+					alt="Two students comparing a pencil sketch with a purple maze in a level editor."
+				/>
+			</div>
+			<PreviewToggle />
+		</section>
+	</div>
 </Layout>
+
+<style>
+	.projects {
+		width: min(66rem, calc(100% - 1rem));
+		margin: 1rem auto;
+		font: 1rem/1.5 system-ui, sans-serif;
+	}
+
+	h1, h2 {
+		margin: 0 0 0.75rem;
+		line-height: 1.15;
+	}
+
+	h1 {
+		font-size: clamp(2rem, 5vw, 3.5rem);
+	}
+
+	section {
+		padding: clamp(1rem, 4vw, 2rem);
+		border: 1px solid #666;
+		background: #121212;
+		color: #eee;
+	}
+
+	.cards {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+		gap: 1rem;
+	}
+</style>
